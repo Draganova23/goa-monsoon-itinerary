@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="104" fill="#09090b"/>
+  <!-- rain -->
+  <g stroke="#38bdf8" stroke-width="18" stroke-linecap="round" opacity="0.9">
+    <line x1="150" y1="96" x2="132" y2="150"/>
+    <line x1="256" y1="76" x2="238" y2="130"/>
+    <line x1="362" y1="96" x2="344" y2="150"/>
+  </g>
+  <!-- palm trunk -->
+  <path d="M248 432 C252 360 258 300 276 240" stroke="#a16207" stroke-width="26" stroke-linecap="round" fill="none"/>
+  <!-- palm fronds -->
+  <g fill="none" stroke="#10b981" stroke-width="24" stroke-linecap="round">
+    <path d="M276 240 C230 208 178 204 130 224"/>
+    <path d="M276 240 C244 196 200 172 148 168"/>
+    <path d="M276 240 C296 190 336 158 392 150"/>
+    <path d="M276 240 C322 212 372 210 418 232"/>
+    <path d="M276 240 C280 196 302 160 340 136"/>
+  </g>
+  <!-- ground swell -->
+  <path d="M96 436 C160 412 224 412 288 436 C340 456 396 456 428 444" stroke="#10b981" stroke-width="20" stroke-linecap="round" fill="none" opacity="0.5"/>
+</svg>
