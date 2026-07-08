@@ -4,6 +4,8 @@ export const trainPlans: RoutePlan[] = [
   {
     id: "train-plan",
     title: "Revised Train Itinerary",
+    shortLabel: "Revised",
+    hasLiveWeather: true,
     description: "HYB → DR → MAO → LTT → CSMT → HYB. Replaces Dudhsagar leg for more days in Goa.",
     mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=Hyderabad+Deccan+Railway+Station&destination=Secunderabad+Junction&waypoints=Dadar+Railway+Station|Madgaon+Railway+Station|Lokmanya+Tilak+Terminus&travelmode=driving",
     estBudget: "₹10,500",
@@ -35,6 +37,8 @@ export const trainPlans: RoutePlan[] = [
   {
     id: "train-plan-original",
     title: "Original Train Itinerary",
+    shortLabel: "Original",
+    hasLiveWeather: true,
     description: "HYB → DR → MAO → HYB. Includes Dudhsagar falls crossing, but leaves Friday morning (1 night).",
     mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=Hyderabad+Deccan+Railway+Station&destination=Secunderabad+Junction&waypoints=Dadar+Railway+Station|Madgaon+Railway+Station&travelmode=driving",
     estBudget: "₹6,500",
@@ -60,8 +64,40 @@ export const trainPlans: RoutePlan[] = [
     ]
   },
   {
+    id: "fly-vb-plan",
+    title: "Fly + Vande Bharat Express",
+    shortLabel: "Fly + VB",
+    hasLiveWeather: true,
+    description: "HYD ✈ BOM, then 22229 Vande Bharat down the Konkan Coast to Goa. Returns via the Dudhsagar Falls rail crossing. Fallback if VB unavailable: 12051 Jan Shatabdi.",
+    mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=Rajiv+Gandhi+International+Airport&destination=Hyderabad+Deccan+Railway+Station&waypoints=Chhatrapati+Shivaji+Maharaj+International+Airport|Chhatrapati+Shivaji+Maharaj+Terminus|Madgaon+Railway+Station|Vasco+da+Gama+Railway+Station&travelmode=driving",
+    estBudget: "₹12,500",
+    budgetBreakdown: [
+      { label: "Flight: HYD → BOM", amount: "₹4,000", note: "Daytime departure, Wed 15 Jul" },
+      { label: "Hotel: Mumbai (1 night)", amount: "₹1,500", note: "Near CSMT for the 05:25 departure" },
+      { label: "Ticket: Mumbai → Goa (CC)", amount: "₹2,000", note: "22229 Vande Bharat • EC ~₹3,600 • fallback 12051 Jan Shatabdi ~₹1,000" },
+      { label: "Hotel: Goa (1 night)", amount: "₹1,000", note: "Near Madgaon/Vasco" },
+      { label: "Ticket: Goa → HYB (3A)", amount: "₹1,500", note: "17022 VSG HYB Exp" },
+      { label: "Local Transport", amount: "₹600", note: "CSMIA → CSMT, MAO → Vasco" },
+      { label: "Food & Activities", amount: "₹1,400", note: "Meals across 3 days" },
+      { label: "Contingency Fund", amount: "₹500", note: "Emergency cash" }
+    ],
+    highlights: [
+      "15 Jul: Daytime flight HYD → BOM (RGIA → CSMIA)",
+      "16 Jul: 22229 Vande Bharat (CSMT 05:25 → MAO 13:10) - CC Tier (Konkan Coast)",
+      "17 Jul: 17022 VSG HYB Exp (VSG 09:00 dep) - 3A Tier (Dudhsagar Falls mid-morning)",
+      "18 Jul: Arrive HYB 07:30 (Sat) - Overnight from Goa"
+    ],
+    weatherForecast: [
+      { date: "15 Jul", iconType: "CloudRain", temp: "28°", condition: "Heavy Rain", rainChance: "90%" },
+      { date: "16 Jul", iconType: "CloudLightning", temp: "27°", condition: "Thunderstorms", rainChance: "100%" },
+      { date: "17 Jul", iconType: "CloudDrizzle", temp: "29°", condition: "Light Rain", rainChance: "60%" },
+      { date: "18 Jul", iconType: "Cloud", temp: "30°", condition: "Overcast", rainChance: "40%" }
+    ]
+  },
+  {
     id: "train-plan-loop",
     title: "7-Day Scenic Rail Loop",
+    shortLabel: "7-Day Loop",
     description: "Maximum time on scenic rail tracks with zero stopovers. A continuous loop minimizing stationary time.",
     mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=Hyderabad+Deccan+Railway+Station&destination=Hyderabad+Deccan+Railway+Station&waypoints=Dadar+Railway+Station|Madgaon+Railway+Station|Londa+Junction|Krantivira+Sangolli+Rayanna+Bengaluru+Station|Mangaluru+Central|Kozhikode+Main&travelmode=transit",
     estBudget: "₹7,500",
@@ -97,6 +133,7 @@ export const trainPlans: RoutePlan[] = [
   {
     id: "train-plan-vb-loop",
     title: "7-Day Vande Bharat Loop",
+    shortLabel: "VB Loop",
     description: "Maximum time on scenic rail tracks, prioritizing the Vande Bharat (VB) experience. Zero tourist stopovers.",
     mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=Hyderabad+Deccan+Railway+Station&destination=Hyderabad+Deccan+Railway+Station&waypoints=Dadar+Railway+Station|Madgaon+Railway+Station|Londa+Junction|Krantivira+Sangolli+Rayanna+Bengaluru+Station|Mangaluru+Central|Kozhikode+Main&travelmode=transit",
     estBudget: "₹14,000",

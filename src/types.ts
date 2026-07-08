@@ -1,6 +1,8 @@
 export interface RoutePlan {
   id: string;
   title: string;
+  shortLabel?: string;
+  hasLiveWeather?: boolean;
   description: string;
   mapsUrl: string;
   highlights: string[];

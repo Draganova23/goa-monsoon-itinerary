@@ -39,6 +39,22 @@ const PLAN_THEMES = [
     cardBorder: 'rgba(245, 158, 11, 0.2)',
   },
   {
+    text: 'text-rose-500',
+    textBright: 'text-rose-400',
+    infoIcon: 'text-rose-500/70 group-hover:text-rose-400',
+    border30: 'border-rose-500/30',
+    border20: 'border-rose-500/20',
+    border10: 'border-rose-500/10',
+    chip: 'bg-rose-500/10 text-rose-400',
+    pill: 'bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 border-rose-500/20',
+    solid: 'bg-rose-500',
+    toggleActive: 'bg-rose-500/20 text-rose-400 border-rose-500/30',
+    panel: 'bg-rose-500/10 border-rose-500/20',
+    modalBorder: 'border-rose-900/40',
+    cardBg: 'rgba(244, 63, 94, 0.05)',
+    cardBorder: 'rgba(244, 63, 94, 0.2)',
+  },
+  {
     text: 'text-blue-500',
     textBright: 'text-blue-400',
     infoIcon: 'text-blue-500/70 group-hover:text-blue-400',
@@ -77,6 +93,17 @@ const WEATHER_ICONS: Record<string, typeof CloudRain> = {
   CloudLightning,
   CloudDrizzle,
   Cloud,
+};
+
+// Quick staggered entrance for content that changes on plan switch —
+// no exit phase, so tab switches feel instant.
+const cascadeContainer = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.04 } },
+};
+const cascadeItem = {
+  hidden: { opacity: 0, y: 8 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.2 } },
 };
 
 const TRIP_START_UTC = Date.UTC(2026, 6, 15);
@@ -141,13 +168,13 @@ export default function App() {
     }));
   };
 
-  // Goa plans (0 and 1) show real dates — overlay the live forecast on them when we have it.
+  // Plans with real Goa dates get the live forecast overlaid when we have it.
   const baseForecast = activeTrainPlan.weatherForecast || weatherForecast;
-  const usesLiveWeather = activePlanIdx <= 1 && liveWeather !== null;
+  const usesLiveWeather = !!activeTrainPlan.hasLiveWeather && liveWeather !== null;
   const displayForecast = usesLiveWeather
     ? baseForecast.map(day => liveWeather.days.find(l => l.date === day.date) || day)
     : baseForecast;
-  const weatherSourceLabel = activePlanIdx > 1 ? null : liveWeather === null ? 'Estimate' : liveWeather.source === 'live' ? 'Live' : 'Saved';
+  const weatherSourceLabel = !activeTrainPlan.hasLiveWeather ? null : liveWeather === null ? 'Estimate' : liveWeather.source === 'live' ? 'Live' : 'Saved';
 
   return (
     <div className="min-h-screen bg-[#09090b] text-zinc-100 p-4 sm:p-6 flex flex-col font-sans overflow-x-hidden">
@@ -186,16 +213,7 @@ export default function App() {
         </div>
       </header>
 
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={activePlanIdx}
-          initial={{ opacity: 0, filter: 'blur(8px)' }}
-          animate={{ opacity: 1, filter: 'blur(0px)' }}
-          exit={{ opacity: 0, filter: 'blur(8px)' }}
-          transition={{ duration: 0.3 }}
-          className="flex-grow flex flex-col w-full"
-        >
-          {/* Weather Forecast Section */}
+      {/* Weather Forecast Section */}
       <section className="max-w-7xl mx-auto w-full mb-6">
         <div className={`bg-zinc-900/50 border rounded-2xl p-4 flex flex-col md:flex-row gap-4 items-center justify-between transition-colors duration-500 ${theme.border20}`}>
            <div className="flex items-center gap-3 w-full md:w-auto">
@@ -214,25 +232,25 @@ export default function App() {
                  )}
                </h3>
                <p className="text-[10px] text-zinc-500 uppercase tracking-widest">
-                 {activePlanIdx > 1 ? "South India • Transit" : `Goa • ${displayForecast[0].date} - ${displayForecast[displayForecast.length - 1].date}`}
+                 {!activeTrainPlan.hasLiveWeather ? "South India • Transit" : `Goa • ${displayForecast[0].date} - ${displayForecast[displayForecast.length - 1].date}`}
                </p>
              </div>
            </div>
 
-           <div className="flex gap-2 sm:gap-4 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-hide">
+           <motion.div key={activePlanIdx} initial="hidden" animate="show" variants={cascadeContainer} className="flex gap-2 sm:gap-4 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-hide">
               {displayForecast.map((day, idx) => {
                  const WeatherIcon = WEATHER_ICONS[day.iconType] || CloudRain;
 
                  return (
-                    <div key={idx} className={`flex flex-col items-center p-2 sm:px-4 sm:py-2 bg-zinc-950 rounded-xl border transition-colors duration-500 min-w-[70px] ${theme.border10}`}>
+                    <motion.div key={idx} variants={cascadeItem} className={`flex flex-col items-center p-2 sm:px-4 sm:py-2 bg-zinc-950 rounded-xl border transition-colors duration-500 min-w-[70px] ${theme.border10}`}>
                       <span className="text-[10px] text-zinc-400 uppercase font-mono mb-1">{day.date}</span>
                       <WeatherIcon className={`w-5 h-5 mb-1 transition-colors duration-500 ${theme.textBright}`} />
                       <span className="text-sm font-bold text-zinc-200">{day.temp}</span>
                       <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded uppercase mt-1 whitespace-nowrap transition-colors duration-500 ${theme.chip}`}>{day.rainChance} Rain</span>
-                    </div>
+                    </motion.div>
                  );
               })}
-           </div>
+           </motion.div>
         </div>
       </section>
 
@@ -274,7 +292,7 @@ export default function App() {
                       : 'border-transparent text-zinc-500 hover:text-zinc-300'
                     }`}
                   >
-                    {plan.title.includes('Revised') ? 'Revised' : plan.title.includes('Original') ? 'Original' : plan.title.includes('Vande') ? 'VB Loop' : '7-Day Loop'}
+                    {plan.shortLabel || plan.title}
                   </button>
                 );
               })}
@@ -282,7 +300,7 @@ export default function App() {
           </div>
 
           <div className="flex justify-between items-end mb-4 gap-2">
-            <p className="text-xs text-zinc-400">{activeTrainPlan.description}</p>
+            <motion.p key={activePlanIdx} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }} className="text-xs text-zinc-400">{activeTrainPlan.description}</motion.p>
             <a href={activeTrainPlan.mapsUrl} target="_blank" rel="noopener noreferrer"
                className={`text-[10px] px-3 py-1 rounded-full border transition-colors duration-500 flex items-center gap-1 shrink-0 ${theme.pill}`}>
                <Navigation className="w-3 h-3" />
@@ -290,19 +308,19 @@ export default function App() {
             </a>
           </div>
 
-          <div className="relative flex-grow flex flex-col justify-between py-2 space-y-4">
+          <motion.div key={activePlanIdx} initial="hidden" animate="show" variants={cascadeContainer} className="relative flex-grow flex flex-col justify-between py-2 space-y-4">
             <div className="absolute left-[11px] top-4 bottom-4 w-px bg-zinc-700 hidden sm:block"></div>
             {activeTrainPlan.highlights.map((hl, i) => (
-              <div key={i} className="relative flex gap-4 items-start">
+              <motion.div key={i} variants={cascadeItem} className="relative flex gap-4 items-start">
                 <div className={`w-6 h-6 rounded-full text-black flex-shrink-0 flex items-center justify-center z-10 text-[10px] font-bold transition-colors duration-500 ${theme.solid}`}>
                   {i + 1}
                 </div>
                 <div className="flex-grow pt-0.5">
                   <h4 className="text-sm font-bold text-zinc-200">{hl}</h4>
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </motion.div>
 
         {/* Booking Checklist (Safety Rules) */}
@@ -421,8 +439,6 @@ export default function App() {
         </AnimatePresence>
 
       </main>
-      </motion.div>
-      </AnimatePresence>
 
       {/* Comprehensive Guidelines Modal */}
       <AnimatePresence>
