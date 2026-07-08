@@ -31,34 +31,34 @@ export const scootyRoutes: RoutePlan[] = [
   }
 ];
 
-// First-timer Goa days for the Fly + VB plan (arrive MAO 13:10 on 15 Jul, depart VSG 09:00 on 17 Jul).
+// Fly + Rail plan: one Goa evening (arrive MAO 16:40 on 16 Jul) + the Dudhsagar rail morning on 17 Jul.
 export const flyVbDayRoutes: RoutePlan[] = [
   {
-    id: "fly-vb-day-1",
-    title: "15 Jul: South Goa Intro (Half Day)",
-    description: "Land at MAO 13:10, grab the rental scooty near the station (~₹500/day, carry ID + poncho), check in, then an easy first taste of Goa.",
-    mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=Madgaon,+Goa&destination=Madgaon,+Goa&waypoints=Colva+Beach|Benaulim+Beach|Martins+Corner,+Betalbatim&travelmode=driving",
-    duration: "~1.5 hours driving",
-    distance: "~35 km",
+    id: "fly-rail-evening",
+    title: "16 Jul Evening: Colva & Goan Food",
+    description: "Arrive MAO 16:40, check in near Madgaon, then a relaxed first evening — a monsoon beach at dusk and the best seafood in South Goa. Autos/taxis are enough for tonight; no scooty needed.",
+    mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=Madgaon,+Goa&destination=Madgaon,+Goa&waypoints=Colva+Beach|Martins+Corner,+Betalbatim&travelmode=driving",
+    duration: "~4 hours out",
+    distance: "~20 km",
     highlights: [
-      "Late lunch: Goan fish thali near Madgaon market (₹150-250)",
-      "Colva & Benaulim beaches – dramatic monsoon waves, near-empty sands",
-      "Margao old town: Holy Spirit Church & Fontainhas-style Borda lanes",
-      "Advisory: Sea is strictly off-limits (red-flag season) – beach walks only. Dinner: seafood at Martin's Corner, Betalbatim"
+      "Colva Beach at dusk – wild monsoon waves, near-empty sands (walk only)",
+      "Dinner: Martin's Corner, Betalbatim – butter garlic prawns, crab xec xec, kingfish rava fry",
+      "Dessert: bebinca & serradura; a taste of feni if you're curious",
+      "Advisory: Sea strictly off-limits (red-flag season). If it's pouring, eat in Margao instead – Longuinhos, near Holy Spirit Church"
     ]
   },
   {
-    id: "fly-vb-day-2",
-    title: "16 Jul: Old Goa, Spice Farm & Panjim",
-    description: "The classic first-timer loop: a monsoon-green spice plantation with Goan buffet lunch, 400-year-old UNESCO churches, a free river ferry, and Panjim's colourful Latin quarter.",
-    mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=Madgaon,+Goa&destination=Madgaon,+Goa&waypoints=Sahakari+Spice+Farm|Basilica+of+Bom+Jesus,+Old+Goa|Divar+Island|Fontainhas,+Panaji&travelmode=driving",
-    duration: "~3 hours driving",
-    distance: "~95 km",
+    id: "fly-rail-dudhsagar",
+    title: "17 Jul: Dudhsagar by Rail",
+    description: "The payoff: 17022 climbs the Braganza Ghat right past Dudhsagar Falls at full monsoon force. Board at Madgaon (~09:15) — no need to trek to Vasco.",
+    mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=Madgaon+Railway+Station&destination=Dudhsagar+Falls&travelmode=transit",
+    duration: "Falls ~2h in",
+    distance: "Ghat ~40 km",
     highlights: [
-      "Sahakari Spice Farm: plantation tour + Goan buffet lunch (chicken xacuti)",
-      "Basilica of Bom Jesus & Se Cathedral (UNESCO Old Goa)",
-      "Divar Island free ferry ride + island village loop",
-      "Fontainhas heritage walk, early fish-thali dinner at Ritz Classic – ride back before dark"
+      "Board at MAO ~09:15 instead of Vasco 09:00 – confirm the exact time on NTES the night before",
+      "Sit on the RIGHT side (facing Londa) for the falls and valley drop-offs",
+      "Falls crossing around 11:00-11:30 – keep your phone in a ziplock, spray comes in the windows",
+      "Advisory: Stock breakfast, water & snacks at Madgaon station – pantry options are limited"
     ]
   }
 ];
@@ -129,32 +129,31 @@ export const trainPlans: RoutePlan[] = [
   },
   {
     id: "fly-vb-plan",
-    title: "Fly + Vande Bharat Express",
-    shortLabel: "Fly + VB",
+    title: "Fly + Vistadome Rail",
+    shortLabel: "Fly + Rail",
     hasLiveWeather: true,
-    startDate: "2026-07-14",
+    startDate: "2026-07-15",
     endDate: "2026-07-18",
     dayRoutes: flyVbDayRoutes,
-    description: "HYD ✈ BOM on 14 Jul, 22229 Vande Bharat to Goa on 15 Jul, two Goa days on a rental scooty, Dudhsagar rail return on 17 Jul. Fallback if VB unavailable: 12051 Jan Shatabdi.",
-    mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=Rajiv+Gandhi+International+Airport&destination=Hyderabad+Deccan+Railway+Station&waypoints=Chhatrapati+Shivaji+Maharaj+International+Airport|Chhatrapati+Shivaji+Maharaj+Terminus|Madgaon+Railway+Station|Vasco+da+Gama+Railway+Station&travelmode=driving",
-    estBudget: "₹15,000",
+    description: "HYD ✈ BOM on 15 Jul, 12051 Jan Shatabdi Vistadome down the Konkan on 16 Jul, evening Goan food crawl, then the 17022 Dudhsagar rail crossing home on 17 Jul.",
+    mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=Rajiv+Gandhi+International+Airport&destination=Hyderabad+Deccan+Railway+Station&waypoints=Chhatrapati+Shivaji+Maharaj+International+Airport|Dadar+Railway+Station|Madgaon+Railway+Station&travelmode=driving",
+    estBudget: "₹13,000",
     budgetBreakdown: [
-      { label: "Flight: HYD → BOM", amount: "₹4,000", note: "Daytime departure, Tue 14 Jul" },
-      { label: "Hotel: Mumbai (1 night)", amount: "₹1,500", note: "Near CSMT for the 05:25 departure" },
-      { label: "Ticket: Mumbai → Goa (CC)", amount: "₹2,000", note: "22229 Vande Bharat • EC ~₹3,600 • fallback 12051 Jan Shatabdi ~₹1,000" },
-      { label: "Hotel: Goa (2 nights)", amount: "₹2,000", note: "Near Madgaon, 15 & 16 Jul" },
-      { label: "Ticket: Goa → HYB (3A)", amount: "₹1,500", note: "17022 VSG HYB Exp" },
-      { label: "Scooty Rental & Fuel", amount: "₹1,250", note: "2 days @ ₹500/day + ₹250 fuel" },
-      { label: "Local Transport", amount: "₹600", note: "CSMIA → CSMT, Madgaon → Vasco on 17th" },
-      { label: "Food & Activities", amount: "₹1,650", note: "Fish thalis, spice-farm buffet, seafood dinners" },
+      { label: "Flight: HYD → BOM", amount: "₹4,000", note: "Daytime departure, Wed 15 Jul" },
+      { label: "Hotel: Mumbai (1 night)", amount: "₹1,500", note: "Near Dadar for the 05:18 departure" },
+      { label: "Ticket: Mumbai → Goa (EV)", amount: "₹2,100", note: "12051 Jan Shatabdi Vistadome • standard CC ~₹1,000" },
+      { label: "Hotel: Goa (1 night)", amount: "₹1,000", note: "Near Madgaon station" },
+      { label: "Ticket: Goa → HYB (3A)", amount: "₹1,500", note: "17022 VSG HYB Exp, board at MAO" },
+      { label: "Local Transport", amount: "₹800", note: "CSMIA → Dadar, evening autos in Goa" },
+      { label: "Food & Activities", amount: "₹1,600", note: "Seafood dinner, fish thali, bebinca" },
       { label: "Contingency Fund", amount: "₹500", note: "Emergency cash" }
     ],
     highlights: [
-      "14 Jul: Daytime flight HYD → BOM (RGIA → CSMIA), night near CSMT",
-      "15 Jul: 22229 Vande Bharat (CSMT 05:25 → MAO 13:10) - CC Tier (Konkan Coast)",
-      "15-16 Jul: Goa on rental scooty - South Goa intro + Old Goa/Spice Farm/Panjim loop",
-      "17 Jul: 17022 VSG HYB Exp (VSG 09:00 dep) - 3A Tier (Dudhsagar Falls mid-morning)",
-      "18 Jul: Arrive HYB 07:30 (Sat) - Overnight from Goa"
+      "15 Jul: Daytime flight HYD → BOM (RGIA → CSMIA), night near Dadar",
+      "16 Jul: 12051 Jan Shatabdi (DR 05:18 → MAO 16:40) - Vistadome glass coach",
+      "16 Jul: Evening - Colva Beach at dusk + Goan seafood dinner",
+      "17 Jul: 17022 VSG HYB Exp (board MAO ~09:15) - Dudhsagar Falls mid-morning",
+      "18 Jul: Arrive HYB ~07:30 (Sat) - Overnight from Goa"
     ],
     weatherForecast: [
       { date: "15 Jul", iconType: "CloudRain", temp: "28°", condition: "Heavy Rain", rainChance: "90%" },
