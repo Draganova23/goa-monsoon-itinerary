@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { MapPin, Train, AlertTriangle, Navigation, BookOpen, X, CloudRain, Key, ShieldAlert, CheckSquare, CloudLightning, CloudDrizzle, Cloud, Info, CalendarDays } from 'lucide-react';
-import { trainPlans, scootyRoutes, safetyRules, comprehensiveGuidelines, packingList, weatherForecast } from './data';
+import { trainPlans, safetyRules, comprehensiveGuidelines, packingList, weatherForecast } from './data';
 import { fetchGoaForecast, WeatherResult } from './weather';
 
 // One visual theme per train plan (emerald / amber / blue / purple).
@@ -106,16 +106,19 @@ const cascadeItem = {
   show: { opacity: 1, y: 0, transition: { duration: 0.2 } },
 };
 
-const TRIP_START_UTC = Date.UTC(2026, 6, 15);
-const TRIP_END_UTC = Date.UTC(2026, 6, 20);
+function isoToUtc(iso: string): number {
+  const [y, m, d] = iso.split('-').map(Number);
+  return Date.UTC(y, m - 1, d);
+}
 
-function tripCountdown(): { label: string; value: string } {
+function tripCountdown(startIso = '2026-07-15', endIso = '2026-07-20'): { label: string; value: string } {
   const todayIst = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
-  const [y, m, d] = todayIst.split('-').map(Number);
-  const today = Date.UTC(y, m - 1, d);
-  const daysToGo = Math.round((TRIP_START_UTC - today) / 86400000);
+  const today = isoToUtc(todayIst);
+  const start = isoToUtc(startIso);
+  const end = isoToUtc(endIso);
+  const daysToGo = Math.round((start - today) / 86400000);
   if (daysToGo > 0) return { label: 'Departure In', value: daysToGo === 1 ? '1 Day' : `${daysToGo} Days` };
-  if (today <= TRIP_END_UTC) return { label: 'Trip Status', value: `Day ${Math.round((today - TRIP_START_UTC) / 86400000) + 1}` };
+  if (today <= end) return { label: 'Trip Status', value: `Day ${Math.round((today - start) / 86400000) + 1}` };
   return { label: 'Trip Status', value: 'Complete' };
 }
 
@@ -127,7 +130,7 @@ export default function App() {
   const [liveWeather, setLiveWeather] = useState<WeatherResult | null>(null);
   const activeTrainPlan = trainPlans[activePlanIdx];
   const theme = PLAN_THEMES[activePlanIdx];
-  const countdown = tripCountdown();
+  const countdown = tripCountdown(activeTrainPlan.startDate, activeTrainPlan.endDate);
 
   const [packedItems, setPackedItems] = useState<Record<string, boolean>>(() => {
     try {
@@ -363,79 +366,60 @@ export default function App() {
           </div>
         </motion.div>
 
-        {/* Conditionally Render Scooty Routes */}
+        {/* Day-by-day scooty routes (plans that define them) */}
         <AnimatePresence>
-          {activePlanIdx === 0 && (
-            <>
-              {/* Scooty Route Day 1 */}
+          {activeTrainPlan.dayRoutes?.slice(0, 2).map((route, dayIdx) => {
+            const accent = dayIdx === 0
+              ? {
+                  card: 'bg-gradient-to-br from-zinc-900 to-[#0e1b15] border border-emerald-900/40',
+                  heading: 'text-emerald-400',
+                  item: 'bg-black/40 border-l-2 border-emerald-500',
+                  cta: 'bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border-emerald-500/20',
+                  grid: 'lg:col-start-1',
+                }
+              : {
+                  card: 'bg-gradient-to-br from-zinc-900 to-[#1b170e] border border-amber-900/40',
+                  heading: 'text-amber-500',
+                  item: 'bg-black/40 border-l-2 border-amber-500',
+                  cta: 'bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border-amber-500/20',
+                  grid: 'lg:col-start-7',
+                };
+            return (
               <motion.div
+                key={route.id}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 20 }}
-                transition={{ delay: 0.1 }}
-                className="md:col-span-6 lg:col-span-6 lg:row-span-3 lg:col-start-1 lg:row-start-4 bg-gradient-to-br from-zinc-900 to-[#0e1b15] border border-emerald-900/40 rounded-2xl p-5 flex flex-col"
+                transition={{ delay: 0.1 + dayIdx * 0.1 }}
+                className={`md:col-span-6 lg:col-span-6 lg:row-span-3 lg:row-start-4 rounded-2xl p-5 flex flex-col ${accent.card} ${accent.grid}`}
               >
                 <div className="flex justify-between items-start mb-2">
-                  <h3 className="text-sm font-bold text-emerald-400 uppercase tracking-tighter flex items-center gap-2">
+                  <h3 className={`text-sm font-bold uppercase tracking-tighter flex items-center gap-2 ${accent.heading}`}>
                     <MapPin className="w-4 h-4" />
-                    {scootyRoutes[0].title}
+                    {route.title}
                   </h3>
                   <div className="text-right">
-                    <span className="block text-[10px] font-mono text-zinc-500 uppercase">{scootyRoutes[0].distance}</span>
-                    <span className="block text-[10px] font-mono text-zinc-500 uppercase">{scootyRoutes[0].duration}</span>
+                    <span className="block text-[10px] font-mono text-zinc-500 uppercase">{route.distance}</span>
+                    <span className="block text-[10px] font-mono text-zinc-500 uppercase">{route.duration}</span>
                   </div>
                 </div>
-                <p className="text-xs text-zinc-400 mb-4">{scootyRoutes[0].description}</p>
+                <p className="text-xs text-zinc-400 mb-4">{route.description}</p>
 
                 <div className="space-y-3 flex-grow">
-                  {scootyRoutes[0].highlights.map((hl, i) => (
-                    <div key={i} className={`p-2 rounded-lg ${i === 3 ? 'bg-amber-500/10 border border-amber-500/20' : 'bg-black/40 border-l-2 border-emerald-500'}`}>
+                  {route.highlights.map((hl, i) => (
+                    <div key={i} className={`p-2 rounded-lg ${hl.startsWith('Advisory') ? 'bg-amber-500/10 border border-amber-500/20' : accent.item}`}>
                       <p className="text-xs text-zinc-300">{hl}</p>
                     </div>
                   ))}
                 </div>
 
-                <a href={scootyRoutes[0].mapsUrl} target="_blank" rel="noopener noreferrer"
-                   className="mt-4 flex justify-center items-center gap-2 w-full py-2 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 rounded-lg transition-colors text-xs font-bold uppercase tracking-wider border border-emerald-500/20">
+                <a href={route.mapsUrl} target="_blank" rel="noopener noreferrer"
+                   className={`mt-4 flex justify-center items-center gap-2 w-full py-2 rounded-lg transition-colors text-xs font-bold uppercase tracking-wider border ${accent.cta}`}>
                    Open Full Map
                 </a>
               </motion.div>
-
-              {/* Scooty Route Day 2 */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 20 }}
-                transition={{ delay: 0.2 }}
-                className="md:col-span-6 lg:col-span-6 lg:row-span-3 lg:col-start-7 lg:row-start-4 bg-gradient-to-br from-zinc-900 to-[#1b170e] border border-amber-900/40 rounded-2xl p-5 flex flex-col"
-              >
-                <div className="flex justify-between items-start mb-2">
-                  <h3 className="text-sm font-bold text-amber-500 uppercase tracking-tighter flex items-center gap-2">
-                    <MapPin className="w-4 h-4" />
-                    {scootyRoutes[1].title}
-                  </h3>
-                  <div className="text-right">
-                    <span className="block text-[10px] font-mono text-zinc-500 uppercase">{scootyRoutes[1].distance}</span>
-                    <span className="block text-[10px] font-mono text-zinc-500 uppercase">{scootyRoutes[1].duration}</span>
-                  </div>
-                </div>
-                <p className="text-xs text-zinc-400 mb-4">{scootyRoutes[1].description}</p>
-
-                <div className="space-y-3 flex-grow">
-                  {scootyRoutes[1].highlights.map((hl, i) => (
-                    <div key={i} className="p-2 bg-black/40 rounded-lg border-l-2 border-amber-500">
-                      <p className="text-xs text-zinc-300">{hl}</p>
-                    </div>
-                  ))}
-                </div>
-
-                <a href={scootyRoutes[1].mapsUrl} target="_blank" rel="noopener noreferrer"
-                   className="mt-4 flex justify-center items-center gap-2 w-full py-2 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 rounded-lg transition-colors text-xs font-bold uppercase tracking-wider border border-amber-500/20">
-                   Open Full Map
-                </a>
-              </motion.div>
-            </>
-          )}
+            );
+          })}
         </AnimatePresence>
 
       </main>

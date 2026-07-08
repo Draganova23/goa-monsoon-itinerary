@@ -1,11 +1,75 @@
 import { RoutePlan } from './types';
 
+export const scootyRoutes: RoutePlan[] = [
+  {
+    id: "day-1-scooty",
+    title: "Day 1 Scooty: South & Inland Loop",
+    description: "Waterfall day deep into the Western Ghats. Dense forests and coastal views.",
+    mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=Madgaon,+Goa&destination=Madgaon,+Goa&waypoints=Netravali+Waterfalls|Bamanbudo+Waterfall|Cabo+de+Rama+Fort&travelmode=driving",
+    duration: "~3.5 hours driving",
+    distance: "~120 km",
+    highlights: [
+      "Savri/Netravali Falls (closes 4:30 PM)",
+      "Bamanbudo Waterfall (roadside)",
+      "Cabo de Rama Fort (monsoon sea views)",
+      "Advisory: No network & no pumps in Netravali stretch"
+    ]
+  },
+  {
+    id: "day-2-scooty",
+    title: "Day 2 Scooty: Central & Island Loop",
+    description: "Spice farms, heritage churches, and a ferry ride to Divar Island.",
+    mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=Madgaon,+Goa&destination=Madgaon,+Goa&waypoints=Sahakari+Spice+Farm|Basilica+of+Bom+Jesus,+Old+Goa|Divar+Island|Harvalem+Waterfalls|Fontainhas,+Panaji&travelmode=driving",
+    duration: "~2.5 hours driving",
+    distance: "~90 km",
+    highlights: [
+      "Sahakari Spice Farm (Goan buffet lunch)",
+      "Old Goa Churches",
+      "Divar Island (Free ferry ride)",
+      "Harvalem Falls / Fontainhas Lanes"
+    ]
+  }
+];
+
+// First-timer Goa days for the Fly + VB plan (arrive MAO 13:10 on 15 Jul, depart VSG 09:00 on 17 Jul).
+export const flyVbDayRoutes: RoutePlan[] = [
+  {
+    id: "fly-vb-day-1",
+    title: "15 Jul: South Goa Intro (Half Day)",
+    description: "Land at MAO 13:10, grab the rental scooty near the station (~₹500/day, carry ID + poncho), check in, then an easy first taste of Goa.",
+    mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=Madgaon,+Goa&destination=Madgaon,+Goa&waypoints=Colva+Beach|Benaulim+Beach|Martins+Corner,+Betalbatim&travelmode=driving",
+    duration: "~1.5 hours driving",
+    distance: "~35 km",
+    highlights: [
+      "Late lunch: Goan fish thali near Madgaon market (₹150-250)",
+      "Colva & Benaulim beaches – dramatic monsoon waves, near-empty sands",
+      "Margao old town: Holy Spirit Church & Fontainhas-style Borda lanes",
+      "Advisory: Sea is strictly off-limits (red-flag season) – beach walks only. Dinner: seafood at Martin's Corner, Betalbatim"
+    ]
+  },
+  {
+    id: "fly-vb-day-2",
+    title: "16 Jul: Old Goa, Spice Farm & Panjim",
+    description: "The classic first-timer loop: a monsoon-green spice plantation with Goan buffet lunch, 400-year-old UNESCO churches, a free river ferry, and Panjim's colourful Latin quarter.",
+    mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=Madgaon,+Goa&destination=Madgaon,+Goa&waypoints=Sahakari+Spice+Farm|Basilica+of+Bom+Jesus,+Old+Goa|Divar+Island|Fontainhas,+Panaji&travelmode=driving",
+    duration: "~3 hours driving",
+    distance: "~95 km",
+    highlights: [
+      "Sahakari Spice Farm: plantation tour + Goan buffet lunch (chicken xacuti)",
+      "Basilica of Bom Jesus & Se Cathedral (UNESCO Old Goa)",
+      "Divar Island free ferry ride + island village loop",
+      "Fontainhas heritage walk, early fish-thali dinner at Ritz Classic – ride back before dark"
+    ]
+  }
+];
+
 export const trainPlans: RoutePlan[] = [
   {
     id: "train-plan",
     title: "Revised Train Itinerary",
     shortLabel: "Revised",
     hasLiveWeather: true,
+    dayRoutes: scootyRoutes,
     description: "HYB → DR → MAO → LTT → CSMT → HYB. Replaces Dudhsagar leg for more days in Goa.",
     mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=Hyderabad+Deccan+Railway+Station&destination=Secunderabad+Junction&waypoints=Dadar+Railway+Station|Madgaon+Railway+Station|Lokmanya+Tilak+Terminus&travelmode=driving",
     estBudget: "₹10,500",
@@ -68,22 +132,27 @@ export const trainPlans: RoutePlan[] = [
     title: "Fly + Vande Bharat Express",
     shortLabel: "Fly + VB",
     hasLiveWeather: true,
-    description: "HYD ✈ BOM, then 22229 Vande Bharat down the Konkan Coast to Goa. Returns via the Dudhsagar Falls rail crossing. Fallback if VB unavailable: 12051 Jan Shatabdi.",
+    startDate: "2026-07-14",
+    endDate: "2026-07-18",
+    dayRoutes: flyVbDayRoutes,
+    description: "HYD ✈ BOM on 14 Jul, 22229 Vande Bharat to Goa on 15 Jul, two Goa days on a rental scooty, Dudhsagar rail return on 17 Jul. Fallback if VB unavailable: 12051 Jan Shatabdi.",
     mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=Rajiv+Gandhi+International+Airport&destination=Hyderabad+Deccan+Railway+Station&waypoints=Chhatrapati+Shivaji+Maharaj+International+Airport|Chhatrapati+Shivaji+Maharaj+Terminus|Madgaon+Railway+Station|Vasco+da+Gama+Railway+Station&travelmode=driving",
-    estBudget: "₹12,500",
+    estBudget: "₹15,000",
     budgetBreakdown: [
-      { label: "Flight: HYD → BOM", amount: "₹4,000", note: "Daytime departure, Wed 15 Jul" },
+      { label: "Flight: HYD → BOM", amount: "₹4,000", note: "Daytime departure, Tue 14 Jul" },
       { label: "Hotel: Mumbai (1 night)", amount: "₹1,500", note: "Near CSMT for the 05:25 departure" },
       { label: "Ticket: Mumbai → Goa (CC)", amount: "₹2,000", note: "22229 Vande Bharat • EC ~₹3,600 • fallback 12051 Jan Shatabdi ~₹1,000" },
-      { label: "Hotel: Goa (1 night)", amount: "₹1,000", note: "Near Madgaon/Vasco" },
+      { label: "Hotel: Goa (2 nights)", amount: "₹2,000", note: "Near Madgaon, 15 & 16 Jul" },
       { label: "Ticket: Goa → HYB (3A)", amount: "₹1,500", note: "17022 VSG HYB Exp" },
-      { label: "Local Transport", amount: "₹600", note: "CSMIA → CSMT, MAO → Vasco" },
-      { label: "Food & Activities", amount: "₹1,400", note: "Meals across 3 days" },
+      { label: "Scooty Rental & Fuel", amount: "₹1,250", note: "2 days @ ₹500/day + ₹250 fuel" },
+      { label: "Local Transport", amount: "₹600", note: "CSMIA → CSMT, Madgaon → Vasco on 17th" },
+      { label: "Food & Activities", amount: "₹1,650", note: "Fish thalis, spice-farm buffet, seafood dinners" },
       { label: "Contingency Fund", amount: "₹500", note: "Emergency cash" }
     ],
     highlights: [
-      "15 Jul: Daytime flight HYD → BOM (RGIA → CSMIA)",
-      "16 Jul: 22229 Vande Bharat (CSMT 05:25 → MAO 13:10) - CC Tier (Konkan Coast)",
+      "14 Jul: Daytime flight HYD → BOM (RGIA → CSMIA), night near CSMT",
+      "15 Jul: 22229 Vande Bharat (CSMT 05:25 → MAO 13:10) - CC Tier (Konkan Coast)",
+      "15-16 Jul: Goa on rental scooty - South Goa intro + Old Goa/Spice Farm/Panjim loop",
       "17 Jul: 17022 VSG HYB Exp (VSG 09:00 dep) - 3A Tier (Dudhsagar Falls mid-morning)",
       "18 Jul: Arrive HYB 07:30 (Sat) - Overnight from Goa"
     ],
@@ -165,37 +234,6 @@ export const trainPlans: RoutePlan[] = [
       { date: "Day 5", iconType: "CloudLightning", temp: "26°", condition: "Thunderstorms", rainChance: "95%" },
       { date: "Day 6", iconType: "CloudRain", temp: "28°", condition: "Heavy Rain", rainChance: "80%" },
       { date: "Day 7", iconType: "Cloud", temp: "30°", condition: "Overcast", rainChance: "40%" }
-    ]
-  }
-];
-
-export const scootyRoutes: RoutePlan[] = [
-  {
-    id: "day-1-scooty",
-    title: "Day 1 Scooty: South & Inland Loop",
-    description: "Waterfall day deep into the Western Ghats. Dense forests and coastal views.",
-    mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=Madgaon,+Goa&destination=Madgaon,+Goa&waypoints=Netravali+Waterfalls|Bamanbudo+Waterfall|Cabo+de+Rama+Fort&travelmode=driving",
-    duration: "~3.5 hours driving",
-    distance: "~120 km",
-    highlights: [
-      "Savri/Netravali Falls (closes 4:30 PM)",
-      "Bamanbudo Waterfall (roadside)",
-      "Cabo de Rama Fort (monsoon sea views)",
-      "Advisory: No network & no pumps in Netravali stretch"
-    ]
-  },
-  {
-    id: "day-2-scooty",
-    title: "Day 2 Scooty: Central & Island Loop",
-    description: "Spice farms, heritage churches, and a ferry ride to Divar Island.",
-    mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=Madgaon,+Goa&destination=Madgaon,+Goa&waypoints=Sahakari+Spice+Farm|Basilica+of+Bom+Jesus,+Old+Goa|Divar+Island|Harvalem+Waterfalls|Fontainhas,+Panaji&travelmode=driving",
-    duration: "~2.5 hours driving",
-    distance: "~90 km",
-    highlights: [
-      "Sahakari Spice Farm (Goan buffet lunch)",
-      "Old Goa Churches",
-      "Divar Island (Free ferry ride)",
-      "Harvalem Falls / Fontainhas Lanes"
     ]
   }
 ];

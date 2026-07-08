@@ -3,6 +3,9 @@ export interface RoutePlan {
   title: string;
   shortLabel?: string;
   hasLiveWeather?: boolean;
+  startDate?: string; // ISO date the plan departs (drives the countdown tile)
+  endDate?: string;
+  dayRoutes?: RoutePlan[];
   description: string;
   mapsUrl: string;
   highlights: string[];
